@@ -13,10 +13,10 @@ public class Main {
         employees = storageService.loadEmployees();
 
         while (true) {
-            String menu = "Выберите действие:\n" +
-                    "1. Добавить сотрудника\n" +
-                    "2. Показать всех сотрудников\n" +
-                    "3. Выход и сохранение";
+            String menu = "Оберіть дію:\n" +
+                    "1. Додати співробітника\n" +
+                    "2. Показати всіх співробітників\n" +
+                    "3. Вийти та зберегти";
 
             String choice = JOptionPane.showInputDialog(null, menu, "Меню", JOptionPane.QUESTION_MESSAGE);
 
@@ -37,30 +37,30 @@ public class Main {
                     System.exit(0);
                     break;
                 default:
-                    JOptionPane.showMessageDialog(null, "Неверный выбор!", "Ошибка", JOptionPane.ERROR_MESSAGE);
+                    JOptionPane.showMessageDialog(null, "Невірний вибір!", "Ошибка", JOptionPane.ERROR_MESSAGE);
             }
         }
     }
 
     private static void addEmployee() {
         String[] types = {"Manager", "Developer"};
-        String type = (String) JOptionPane.showInputDialog(null, "Выберите тип сотрудника:",
-                "Добавление", JOptionPane.QUESTION_MESSAGE, null, types, types[0]);
+        String type = (String) JOptionPane.showInputDialog(null, "Оберіть тип співробітника:",
+                "Додавання", JOptionPane.QUESTION_MESSAGE, null, types, types[0]);
 
         if (type == null) return;
 
-        String name = JOptionPane.showInputDialog("Введите имя:");
+        String name = JOptionPane.showInputDialog("Введіть і'мя:");
         if (name == null || name.trim().isEmpty()) return;
 
         double salary = 0;
         while (true) {
             try {
-                String salaryStr = JOptionPane.showInputDialog("Введите зарплату:");
+                String salaryStr = JOptionPane.showInputDialog("Введіть З/П:");
                 if (salaryStr == null) return;
                 salary = Double.parseDouble(salaryStr);
                 break;
             } catch (NumberFormatException e) {
-                JOptionPane.showMessageDialog(null, "Пожалуйста, введите числовое значение для зарплаты.", "Ошибка ввода", JOptionPane.ERROR_MESSAGE);
+                JOptionPane.showMessageDialog(null, "Будь ласка, введіть числовое значення для З/П.", "Помилка ввода", JOptionPane.ERROR_MESSAGE);
             }
         }
 

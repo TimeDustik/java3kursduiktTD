@@ -11,9 +11,9 @@ public class StorageService {
     public void saveEmployees(List<Employee> employees) {
         try (ObjectOutputStream oos = new ObjectOutputStream(new FileOutputStream(FILE_NAME))) {
             oos.writeObject(employees);
-            System.out.println("Данные успешно сохранены.");
+            System.out.println("Данні успішно збережені.");
         } catch (IOException e) {
-            System.err.println("Ошибка при сохранении данных: " + e.getMessage());
+            System.err.println("Помилка при збереженні даних: " + e.getMessage());
         }
     }
 
@@ -23,7 +23,7 @@ public class StorageService {
             try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(FILE_NAME))) {
                 return (List<Employee>) ois.readObject();
             } catch (IOException | ClassNotFoundException e) {
-                System.err.println("Ошибка при загрузке данных: " + e.getMessage());
+                System.err.println("Помилка при завантаженні даних: " + e.getMessage());
             }
         }
         return new ArrayList<>();
